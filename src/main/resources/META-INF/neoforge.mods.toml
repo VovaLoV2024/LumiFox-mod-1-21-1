@@ -1,0 +1,24 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+
+[[mods]]
+modId="lumifox"
+version="${version}"
+displayName="LumiFox"
+authors="LumiFox"
+description='''Adds a friendly anthropomorphic fox mob with ears and a tail.'''
+
+[[dependencies.lumifox]]
+modId="neoforge"
+type="required"
+versionRange="[21.1.268,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.lumifox]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1,1.22)"
+ordering="NONE"
+side="BOTH"
