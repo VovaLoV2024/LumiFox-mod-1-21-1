@@ -125,7 +125,7 @@ public final class LumiFoxModel extends HumanoidModel<LumiFoxEntity> {
     }
 
     private static CubeListBuilder box(float x, float y, float z, float width, float height, float depth) {
-        return CubeListBuilder.create().texOffs(0, 0)
+        return CubeListBuilder.create().texOffs(48, 0)
                 .addBox(x, y, z, width, height, depth, CubeDeformation.NONE);
     }
 
