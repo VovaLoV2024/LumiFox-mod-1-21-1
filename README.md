@@ -1,7 +1,8 @@
 # LumiFox
 
 LumiFox is a NeoForge mod for Minecraft 1.21.1 that adds a friendly
-anthropomorphic fox mob with ears, a muzzle, a white chest, and a swaying tail.
+anthropomorphic fox mob with ears, a muzzle, a white chest, and an articulated,
+swaying tail.
 
 ## Running from source
 
@@ -16,7 +17,15 @@ not spawn naturally in this starter version.
 
 ## GitHub builds and releases
 
-Every push to `main` and pull request targeting `main` runs the build workflow.
-To publish a release, set `mod_version` in `gradle.properties`, commit the
-change, then push a matching version tag such as `v1.0.1`. GitHub builds the mod
-and publishes the JAR with automatically generated release notes.
+Every pull request targeting `main` runs the build workflow and uploads a
+test artifact to its workflow run.
+
+Every push to `main` runs the release workflow. It reads `mod_version` from
+`gradle.properties`, builds the mod, creates the matching `v<version>` tag
+when needed, and publishes a GitHub Release with the JAR attached and generated
+release notes. A matching version tag can also be pushed manually to publish
+that version.
+
+Before merging a new release, increment `mod_version` in
+`gradle.properties`. Published releases are available on the repository's
+**Releases** page.
