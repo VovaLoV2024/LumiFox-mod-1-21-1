@@ -2,8 +2,11 @@ name: Release
 
 on:
   push:
+    branches:
+      - main
     tags:
       - 'v*.*.*'
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -14,6 +17,8 @@ jobs:
     steps:
       - name: Check out source
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Set up Java 21
         uses: actions/setup-java@v4
@@ -24,21 +29,51 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
-      - name: Verify release version
+      - name: Read release version
+        id: version
+        shell: bash
         run: |
-          mod_version="$(sed -n 's/^mod_version=//p' gradle.properties)"
-          test "${GITHUB_REF_NAME}" = "v${mod_version}" || {
-            echo "Tag ${GITHUB_REF_NAME} does not match mod_version ${mod_version}"
+          mod_version="$(sed -n 's/^mod_version=//p' gradle.properties | tr -d '\r')"
+          if [ -z "$mod_version" ]; then
+            echo "mod_version is missing from gradle.properties"
             exit 1
-          }
+          fi
+          echo "version=$mod_version" >> "$GITHUB_OUTPUT"
+          echo "tag=v$mod_version" >> "$GITHUB_OUTPUT"
+
+      - name: Verify pushed tag matches mod version
+        if: github.ref_type == 'tag'
+        shell: bash
+        run: |
+          expected="v${{ steps.version.outputs.version }}"
+          if [ "$GITHUB_REF_NAME" != "$expected" ]; then
+            echo "Tag $GITHUB_REF_NAME does not match $expected"
+            exit 1
+          fi
 
       - name: Build mod
-        run: ./gradlew --no-daemon build
+        run: ./gradlew --no-daemon clean build
 
       - name: Publish GitHub release
         uses: softprops/action-gh-release@v2
         with:
-          name: LumiFox ${{ github.ref_name }}
+          tag_name: ${{ steps.version.outputs.tag }}
+          target_commitish: ${{ github.sha }}
+          name: LumiFox ${{ steps.version.outputs.tag }}
           generate_release_notes: true
+          body: |
+            ## LumiFox ${{ steps.version.outputs.version }}
+
+            ### Changes
+            - Reworked the anthropomorphic fox body proportions.
+            - Replaced the rigid tail with a three-segment articulated tail and added idle/walk movement.
+            - Added ear idle animation.
+            - Added the updated 64×64 fur texture atlas with orange-brown fur and cream accents.
+
+            ### Installation
+            1. Download the `lumifox-*.jar` file below.
+            2. Put it in your Minecraft `mods` folder.
+            3. Remove older LumiFox JAR files before launching.
           files: build/libs/*.jar
           fail_on_unmatched_files: true
+          make_latest: true
