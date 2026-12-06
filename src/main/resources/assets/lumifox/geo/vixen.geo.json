@@ -30,7 +30,6 @@
             28,
             0
           ],
-          "parent": "root",
           "cubes": [
             {
               "origin": [
@@ -208,7 +207,8 @@
                 }
               }
             }
-          ]
+          ],
+          "parent": "root"
         },
         {
           "name": "LeftEar",
@@ -217,7 +217,6 @@
             34,
             -2.5
           ],
-          "parent": "Head",
           "cubes": [
             {
               "origin": [
@@ -293,7 +292,8 @@
                 }
               }
             }
-          ]
+          ],
+          "parent": "Head"
         },
         {
           "name": "RightEar",
@@ -302,7 +302,6 @@
             34,
             -2.5
           ],
-          "parent": "Head",
           "cubes": [
             {
               "origin": [
@@ -378,7 +377,8 @@
                 }
               }
             }
-          ]
+          ],
+          "parent": "Head"
         },
         {
           "name": "Muzzle",
@@ -387,7 +387,6 @@
             28,
             -4
           ],
-          "parent": "Head",
           "cubes": [
             {
               "origin": [
@@ -463,7 +462,8 @@
                 }
               }
             }
-          ]
+          ],
+          "parent": "Head"
         },
         {
           "name": "HelmetPivot",
@@ -545,7 +545,6 @@
             26,
             0
           ],
-          "parent": "root",
           "cubes": [
             {
               "origin": [
@@ -837,7 +836,8 @@
                 }
               }
             }
-          ]
+          ],
+          "parent": "root"
         },
         {
           "name": "Elytra",
@@ -887,12 +887,6 @@
             -3.25,
             25.75,
             0
-          ],
-          "parent": "root",
-          "rotation": [
-            0,
-            0,
-            -20
           ],
           "cubes": [
             {
@@ -969,6 +963,12 @@
                 }
               }
             }
+          ],
+          "parent": "root",
+          "rotation": [
+            0,
+            0,
+            -20
           ]
         },
         {
@@ -986,12 +986,6 @@
             3.25,
             25.75,
             0
-          ],
-          "parent": "root",
-          "rotation": [
-            0,
-            0,
-            20
           ],
           "cubes": [
             {
@@ -1068,6 +1062,12 @@
                 }
               }
             }
+          ],
+          "parent": "root",
+          "rotation": [
+            0,
+            0,
+            20
           ]
         },
         {
@@ -1086,7 +1086,6 @@
             19,
             0.2
           ],
-          "parent": "root",
           "cubes": [
             {
               "origin": [
@@ -1172,7 +1171,8 @@
                 2.5
               ]
             }
-          ]
+          ],
+          "parent": "root"
         },
         {
           "name": "LeftCalf",
@@ -1181,7 +1181,6 @@
             11,
             -0.3
           ],
-          "parent": "LeftLeg",
           "cubes": [
             {
               "origin": [
@@ -1257,7 +1256,8 @@
                 }
               }
             }
-          ]
+          ],
+          "parent": "LeftLeg"
         },
         {
           "name": "RightLeg",
@@ -1266,7 +1266,6 @@
             19,
             0.2
           ],
-          "parent": "root",
           "cubes": [
             {
               "origin": [
@@ -1352,7 +1351,8 @@
                 -2.5
               ]
             }
-          ]
+          ],
+          "parent": "root"
         },
         {
           "name": "RightCalf",
@@ -1361,7 +1361,6 @@
             11,
             -0.3
           ],
-          "parent": "RightLeg",
           "cubes": [
             {
               "origin": [
@@ -1437,7 +1436,8 @@
                 }
               }
             }
-          ]
+          ],
+          "parent": "RightLeg"
         },
         {
           "name": "Tail",
@@ -1455,7 +1455,6 @@
             21,
             -1
           ],
-          "parent": "Tail",
           "cubes": [
             {
               "origin": [
@@ -1541,7 +1540,8 @@
                 180
               ]
             }
-          ]
+          ],
+          "parent": "Tail"
         },
         {
           "name": "Target",
@@ -1555,82 +1555,6 @@
             45,
             0,
             0
-          ],
-          "cubes": [
-            {
-              "origin": [
-                -1,
-                20,
-                -2
-              ],
-              "size": [
-                2,
-                2,
-                20
-              ],
-              "uv": {
-                "north": {
-                  "uv": [
-                    0,
-                    0
-                  ],
-                  "uv_size": [
-                    1,
-                    1
-                  ]
-                },
-                "east": {
-                  "uv": [
-                    0,
-                    0
-                  ],
-                  "uv_size": [
-                    1,
-                    1
-                  ]
-                },
-                "south": {
-                  "uv": [
-                    0,
-                    0
-                  ],
-                  "uv_size": [
-                    1,
-                    1
-                  ]
-                },
-                "west": {
-                  "uv": [
-                    0,
-                    0
-                  ],
-                  "uv_size": [
-                    1,
-                    1
-                  ]
-                },
-                "up": {
-                  "uv": [
-                    1,
-                    1
-                  ],
-                  "uv_size": [
-                    -1,
-                    -1
-                  ]
-                },
-                "down": {
-                  "uv": [
-                    1,
-                    0
-                  ],
-                  "uv_size": [
-                    -1,
-                    1
-                  ]
-                }
-              }
-            }
           ]
         },
         {
