@@ -64,10 +64,11 @@ jobs:
           body: |
             ## LumiFox ${{ steps.version.outputs.version }}
 
-            ### Vixen integration
-            - Uses the original Vixen Blockbench model and Rebecca orange/red texture.
-            - Includes 43 converted animation clips.
-            - Uses GeckoLib 4.9.6 for NeoForge 1.21.1.
+            ### Original Vixen integration
+            - Original Vixen Blockbench model and Rebecca orange/red appearance.
+            - 43 converted animation clips with 672 keyframes.
+            - Java port of Vixen's tail follow/wag physics.
+            - GeckoLib 4.9.6 renderer for NeoForge 1.21.1.
 
             ### Requirements
             - Minecraft 1.21.1
