@@ -29,6 +29,7 @@ import software.bernie.geckolib.util.GeckoLibUtil;
 public final class LumiFoxEntity extends PathfinderMob implements GeoEntity {
     private static final float MAX_WAG_STRENGTH = 0.75F;
     private static final float WAG_SPEED = 0.75F;
+    private static final float TWO_PI = (float) (Math.PI * 2.0D);
     private static final RawAnimation IDLE = RawAnimation.begin().thenLoop("animation.vixen.idle");
     private static final RawAnimation WALK = RawAnimation.begin().thenLoop("animation.vixen.walk");
     private static final RawAnimation SPRINT = RawAnimation.begin().thenLoop("animation.vixen.sprint");
@@ -212,7 +213,7 @@ public final class LumiFoxEntity extends PathfinderMob implements GeoEntity {
             this.oldWagTime = this.newWagTime;
             this.newWagTime += Mth.clamp(Mth.sqrt(Mth.abs(speed / 0.32F)), 0.0F, 1.0F)
                     * WAG_SPEED * waterStrength * wagWalkSpeed;
-            if (this.newWagTime > Mth.TWO_PI) {
+            if (this.newWagTime > TWO_PI) {
                 this.newWagTime -= Mth.TWO_PI;
                 this.oldWagTime -= Mth.TWO_PI;
             }
