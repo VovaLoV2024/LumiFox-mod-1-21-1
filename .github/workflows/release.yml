@@ -64,16 +64,25 @@ jobs:
           body: |
             ## LumiFox ${{ steps.version.outputs.version }}
 
-            ### Changes
-            - Reworked the anthropomorphic fox body proportions.
-            - Replaced the rigid tail with a three-segment articulated tail and added idle/walk movement.
-            - Added ear idle animation.
-            - Added the updated 64×64 fur texture atlas with orange-brown fur and cream accents.
+            ### Vixen integration
+            - Uses the original Vixen Blockbench model and Rebecca orange/red texture.
+            - Includes 43 converted animation clips.
+            - Uses GeckoLib 4.9.6 for NeoForge 1.21.1.
+
+            ### Requirements
+            - Minecraft 1.21.1
+            - NeoForge 21.1.268 or compatible 21.1 release
+            - GeckoLib 4.9.6 or newer for NeoForge 1.21.1
+
+            ### Attribution
+            Original Vixen model and visual assets by Gilgames32 / Rohan and contributors.
+            See CREDITS.md and LICENSES for full attribution and license details.
 
             ### Installation
-            1. Download the `lumifox-*.jar` file below.
-            2. Put it in your Minecraft `mods` folder.
-            3. Remove older LumiFox JAR files before launching.
+            1. Install the matching GeckoLib NeoForge 1.21.1 release.
+            2. Download the `lumifox-*.jar` file below.
+            3. Put it in your Minecraft `mods` folder.
+            4. Remove older LumiFox JAR files before launching.
           files: build/libs/*.jar
           fail_on_unmatched_files: true
           make_latest: true
