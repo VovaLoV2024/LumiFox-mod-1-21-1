@@ -1,0 +1,31 @@
+name: Vixen 3D Visual Inspection
+on:
+  workflow_dispatch:
+  push:
+    branches: [feature/vixen-native-integration]
+    paths:
+      - 'src/main/resources/assets/lumifox/geo/**'
+      - 'src/main/resources/assets/lumifox/animations/**'
+      - 'tools/render_vixen_inspection.py'
+      - '.github/workflows/vixen-visual-inspection.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install renderer
+        run: pip install matplotlib numpy
+      - name: Render every animation
+        run: python tools/render_vixen_inspection.py
+      - name: Upload visual inspection
+        uses: actions/upload-artifact@v4
+        with:
+          name: vixen-3d-visual-inspection
+          path: build/vixen-visual-inspection/
+          retention-days: 14
