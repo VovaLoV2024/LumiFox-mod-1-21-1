@@ -32,10 +32,21 @@ public final class LumiFoxEntity extends PathfinderMob implements GeoEntity {
     private static final float TWO_PI = (float) (Math.PI * 2.0D);
     private static final RawAnimation IDLE = RawAnimation.begin().thenLoop("animation.vixen.idle");
     private static final RawAnimation WALK = RawAnimation.begin().thenLoop("animation.vixen.walk");
+    private static final RawAnimation WALK_BACK = RawAnimation.begin().thenLoop("animation.vixen.walkback");
+    private static final RawAnimation WALK_JUMP_UP = RawAnimation.begin().thenPlay("animation.vixen.walkjumpup");
+    private static final RawAnimation WALK_JUMP_DOWN = RawAnimation.begin().thenPlay("animation.vixen.walkjumpdown");
     private static final RawAnimation SPRINT = RawAnimation.begin().thenLoop("animation.vixen.sprint");
+    private static final RawAnimation SPRINT_JUMP_UP = RawAnimation.begin().thenPlay("animation.vixen.sprintjumpup");
+    private static final RawAnimation SPRINT_JUMP_DOWN = RawAnimation.begin().thenPlay("animation.vixen.sprintjumpdown");
+    private static final RawAnimation CLIMB = RawAnimation.begin().thenLoop("animation.vixen.climb");
+    private static final RawAnimation FLY = RawAnimation.begin().thenLoop("animation.vixen.fly");
+    private static final RawAnimation ELYTRA = RawAnimation.begin().thenLoop("animation.vixen.elytra");
+    private static final RawAnimation BLOCK_HOLD = RawAnimation.begin().thenLoop("animation.vixen.blockhold");
     private static final RawAnimation SWIM = RawAnimation.begin().thenLoop("animation.vixen.swim");
     private static final RawAnimation CROUCH = RawAnimation.begin().thenLoop("animation.vixen.crouch");
     private static final RawAnimation CROUCH_WALK = RawAnimation.begin().thenLoop("animation.vixen.crouchwalk");
+    private static final RawAnimation CROUCH_FALL = RawAnimation.begin().thenPlay("animation.vixen.crouchfall");
+    private static final RawAnimation CROUCH_JUMP_UP = RawAnimation.begin().thenPlay("animation.vixen.crouchjumpup");
     private static final RawAnimation JUMP_UP = RawAnimation.begin().thenPlay("animation.vixen.jumpup");
     private static final RawAnimation JUMP_DOWN = RawAnimation.begin().thenPlay("animation.vixen.jumpdown");
     private static final RawAnimation SLEEP = RawAnimation.begin().thenPlay("animation.vixen.sleep");
@@ -115,21 +126,36 @@ public final class LumiFoxEntity extends PathfinderMob implements GeoEntity {
                 .triggerableAnim("cross_l", CROSS_L)
                 .triggerableAnim("cross_r", CROSS_R)
                 .triggerableAnim("spear_l", SPEAR_L)
-                .triggerableAnim("spear_r", SPEAR_R));
+                .triggerableAnim("spear_r", SPEAR_R)
+                .triggerableAnim("fly", FLY));
     }
 
     private PlayState locomotionAnimation(AnimationState<LumiFoxEntity> state) {
         if (this.isSleeping()) {
             return state.setAndContinue(SLEEP);
         }
+        if (this.isOnClimbable()) {
+            return state.setAndContinue(CLIMB);
+        }
+        if (this.isFallFlying()) {
+            return state.setAndContinue(ELYTRA);
+        }
         if (this.isInWaterOrBubble()) {
             return state.setAndContinue(SWIM);
         }
-        if (this.getDeltaMovement().y > 0.18D) {
-            return state.setAndContinue(JUMP_UP);
+        double verticalSpeed = this.getDeltaMovement().y;
+        if (verticalSpeed > 0.18D) {
+            if (this.isSprinting()) return state.setAndContinue(SPRINT_JUMP_UP);
+            if (this.isCrouching()) return state.setAndContinue(CROUCH_JUMP_UP);
+            return state.setAndContinue(state.isMoving() ? WALK_JUMP_UP : JUMP_UP);
         }
-        if (this.getDeltaMovement().y < -0.18D) {
-            return state.setAndContinue(JUMP_DOWN);
+        if (verticalSpeed < -0.18D) {
+            if (this.isSprinting()) return state.setAndContinue(SPRINT_JUMP_DOWN);
+            if (this.isCrouching()) return state.setAndContinue(CROUCH_FALL);
+            return state.setAndContinue(state.isMoving() ? WALK_JUMP_DOWN : JUMP_DOWN);
+        }
+        if (this.isUsingItem()) {
+            return state.setAndContinue(BLOCK_HOLD);
         }
         if (this.isCrouching()) {
             return state.setAndContinue(state.isMoving() ? CROUCH_WALK : CROUCH);
@@ -137,7 +163,10 @@ public final class LumiFoxEntity extends PathfinderMob implements GeoEntity {
         if (this.isSprinting()) {
             return state.setAndContinue(SPRINT);
         }
-        return state.setAndContinue(state.isMoving() ? WALK : IDLE);
+        if (state.isMoving()) {
+            return state.setAndContinue(rotateY(this.getDeltaMovement(), this.yBodyRot).z < -0.02D ? WALK_BACK : WALK);
+        }
+        return state.setAndContinue(IDLE);
     }
 
     @Override
