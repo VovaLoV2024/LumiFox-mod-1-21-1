@@ -183,7 +183,13 @@ def raster_triangle(canvas, zbuf, tri, uvs, texture):
     visible &= pixels[...,3]>0
     region[visible]=depths[visible]
     canvas_region=canvas[miny:maxy+1,minx:maxx+1]
-    canvas_region[visible]=pixels[visible]
+    # Composite the original RGBA texel over the background instead of
+    # averaging transparent pixels or leaving partially transparent output.
+    alpha=pixels[...,3:4].astype(np.float32)/255.0
+    blended=(pixels[...,:3].astype(np.float32)*alpha
+             +canvas_region[...,:3].astype(np.float32)*(1.0-alpha))
+    canvas_region[visible,:3]=np.clip(blended[visible],0,255).astype(np.uint8)
+    canvas_region[visible,3]=255
 
 def render_model(geo, texture, pose, view, title, labels=True):
     bones=geo["bones"]; mats=hierarchy_matrices(bones,pose)
