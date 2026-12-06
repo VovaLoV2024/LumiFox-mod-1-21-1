@@ -40,6 +40,17 @@ function walkOutliner(node, parent = null) {
 for (const node of model.outliner)
     walkOutliner(node);
 
+function isVisibleGroup(groupId) {
+    let currentId = groupId;
+    while (currentId && groups.has(currentId)) {
+        const group = groups.get(currentId);
+        if (group.visibility === false || group.export === false)
+            return false;
+        currentId = parentById[currentId];
+    }
+    return true;
+}
+
 const bonesById = new Map();
 
 for (const groupId of groupOrder) {
@@ -135,6 +146,8 @@ function convertPlanarMeshFace(element, face) {
 
 for (const element of model.elements) {
     const parentId = parentById[element.uuid];
+    if (!isVisibleGroup(parentId) || element.visibility === false || element.export === false)
+        continue;
     const parentBone = bonesById.get(parentId);
 
     if (!parentBone)
