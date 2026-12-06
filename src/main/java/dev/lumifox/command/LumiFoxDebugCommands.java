@@ -52,7 +52,7 @@ public final class LumiFoxDebugCommands {
             player.sendSystemMessage(Component.literal("Рядом нет LumiFox (радиус поиска — 16 блоков)."));
             return 0;
         }
-        fox.triggerAnim("vixen_debug", "debug_clear");
+        fox.stopTriggeredAnim("vixen_debug", null);
         player.sendSystemMessage(Component.literal("Отладочная анимация остановлена."));
         return 1;
     }
