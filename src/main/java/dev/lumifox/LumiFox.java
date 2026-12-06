@@ -13,6 +13,7 @@ public final class LumiFox {
     private static final ResourceLocation SPAWN_EGGS_TAB = ResourceLocation.withDefaultNamespace("spawn_eggs");
 
     public LumiFox(IEventBus modEventBus) {
+        // GeckoLib 4.9.x initializes through its mod entrypoint on NeoForge 1.21.1.
         LumiFoxEntities.ENTITY_TYPES.register(modEventBus);
         LumiFoxItems.ITEMS.register(modEventBus);
 
