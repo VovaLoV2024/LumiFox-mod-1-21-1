@@ -75,6 +75,8 @@ public final class LumiFoxEntity extends PathfinderMob implements GeoEntity {
     private static final RawAnimation SPEAR_L = RawAnimation.begin().thenPlay("animation.vixen.spearL");
     private static final RawAnimation SPEAR_R = RawAnimation.begin().thenPlay("animation.vixen.spearR");
 
+    private static final RawAnimation DEBUG_CLEAR = RawAnimation.begin().thenPlay("animation.vixen.idle");
+
     private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
 
     private int tailPhysicsTick = Integer.MIN_VALUE;
@@ -128,6 +130,17 @@ public final class LumiFoxEntity extends PathfinderMob implements GeoEntity {
                 .triggerableAnim("spear_l", SPEAR_L)
                 .triggerableAnim("spear_r", SPEAR_R)
                 .triggerableAnim("fly", FLY));
+        controllers.add(new AnimationController<>(this, "vixen_debug", 0, state -> PlayState.STOP)
+                .triggerableAnim("debug_jumpup", JUMP_UP)
+                .triggerableAnim("debug_walkjumpup", WALK_JUMP_UP)
+                .triggerableAnim("debug_sprintjumpup", SPRINT_JUMP_UP)
+                .triggerableAnim("debug_crouchjumpup", CROUCH_JUMP_UP)
+                .triggerableAnim("debug_jumpdown", JUMP_DOWN)
+                .triggerableAnim("debug_walkjumpdown", WALK_JUMP_DOWN)
+                .triggerableAnim("debug_sprintjumpdown", SPRINT_JUMP_DOWN)
+                .triggerableAnim("debug_crouchfall", CROUCH_FALL)
+                .triggerableAnim("debug_sleep", SLEEP)
+                .triggerableAnim("debug_clear", DEBUG_CLEAR));
     }
 
     private PlayState locomotionAnimation(AnimationState<LumiFoxEntity> state) {
