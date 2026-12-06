@@ -1,13 +1,13 @@
 modLoader="javafml"
 loaderVersion="[4,)"
-license="MIT"
+license="MIT; Vixen model and textures: CC BY-SA 4.0"
 
 [[mods]]
 modId="lumifox"
 version="${version}"
 displayName="LumiFox"
-authors="LumiFox"
-description='''Adds a friendly anthropomorphic fox mob with ears and a tail.'''
+authors="LumiFox; Vixen by Gilgames32 (original concept/model/animations credited to Rohan)"
+description='''Adds an anthropomorphic fox mob based on the original Vixen Figura model, textures and animations.'''
 
 [[dependencies.lumifox]]
 modId="neoforge"
@@ -21,4 +21,11 @@ modId="minecraft"
 type="required"
 versionRange="[1.21.1,1.22)"
 ordering="NONE"
+side="BOTH"
+
+[[dependencies.lumifox]]
+modId="geckolib"
+type="required"
+versionRange="[4.9.6,)"
+ordering="AFTER"
 side="BOTH"
