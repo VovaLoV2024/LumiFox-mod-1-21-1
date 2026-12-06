@@ -1,0 +1,662 @@
+{
+  "renderer": "cpu_uv_zbuffer_nearest",
+  "texture": "vixen_rebecca.png",
+  "texture_size": [
+    64,
+    64
+  ],
+  "bone_count": 28,
+  "cube_count": 19,
+  "notes": [
+    "CPU rasterizer with per-pixel UV sampling, alpha test and depth buffer.",
+    "Animation interpolation is linear between numeric post/pre values; Molang expressions are skipped and listed in warnings.",
+    "Bedrock-to-GeckoLib runtime parity is diagnostic, not guaranteed."
+  ],
+  "animations": {
+    "idle": {
+      "length": 4.0,
+      "sample_times": [
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0
+      ],
+      "animated_bones": [
+        "Actual",
+        "Body",
+        "LeftArm",
+        "RightArm"
+      ]
+    },
+    "walk": {
+      "length": 1.0,
+      "sample_times": [
+        0.0,
+        0.25,
+        0.5,
+        0.75,
+        1.0
+      ],
+      "animated_bones": [
+        "Body",
+        "Head",
+        "LeftArm",
+        "LeftCalf",
+        "LeftLeg",
+        "RightArm",
+        "RightCalf",
+        "RightLeg",
+        "Tail"
+      ]
+    },
+    "walkback": {
+      "length": 1.0,
+      "sample_times": [
+        0.0,
+        0.25,
+        0.5,
+        0.75,
+        1.0
+      ],
+      "animated_bones": [
+        "LeftArm",
+        "LeftCalf",
+        "LeftLeg",
+        "RightArm",
+        "RightCalf",
+        "RightLeg",
+        "Tail"
+      ]
+    },
+    "walkjumpup": {
+      "length": 0.0,
+      "sample_times": [
+        0.0
+      ],
+      "animated_bones": [
+        "Body",
+        "LeftArm",
+        "LeftLeg",
+        "RightArm",
+        "RightCalf",
+        "RightLeg",
+        "Tail"
+      ]
+    },
+    "walkjumpdown": {
+      "length": 0.5,
+      "sample_times": [
+        0.0,
+        0.125,
+        0.25,
+        0.375,
+        0.5
+      ],
+      "animated_bones": [
+        "Actual",
+        "Body",
+        "LeftArm",
+        "LeftLeg",
+        "RightArm",
+        "RightCalf",
+        "RightLeg",
+        "Tail"
+      ]
+    },
+    "jumpup": {
+      "length": 0.0,
+      "sample_times": [
+        0.0
+      ],
+      "animated_bones": [
+        "Body",
+        "LeftArm",
+        "LeftLeg",
+        "RightArm",
+        "RightCalf",
+        "RightLeg",
+        "Tail"
+      ]
+    },
+    "jumpdown": {
+      "length": 0.5,
+      "sample_times": [
+        0.0,
+        0.125,
+        0.25,
+        0.375,
+        0.5
+      ],
+      "animated_bones": [
+        "Actual",
+        "Body",
+        "LeftArm",
+        "LeftLeg",
+        "RightArm",
+        "RightCalf",
+        "RightLeg",
+        "Tail"
+      ]
+    },
+    "sprint": {
+      "length": 0.33333,
+      "sample_times": [
+        0.0,
+        0.0833325,
+        0.166665,
+        0.2499975,
+        0.33333
+      ],
+      "animated_bones": [
+        "Body",
+        "Elytra",
+        "Head",
+        "LeftArm",
+        "LeftCalf",
+        "LeftLeg",
+        "RightArm",
+        "RightCalf",
+        "RightLeg",
+        "Tail",
+        "Target"
+      ]
+    },
+    "sprintjumpdown": {
+      "length": 0.33333,
+      "sample_times": [
+        0.0,
+        0.0833325,
+        0.166665,
+        0.2499975,
+        0.33333
+      ],
+      "animated_bones": [
+        "Body",
+        "Elytra",
+        "Head",
+        "LeftArm",
+        "LeftCalf",
+        "LeftLeg",
+        "RightArm",
+        "RightCalf",
+        "RightLeg",
+        "Tail",
+        "Target"
+      ]
+    },
+    "sprintjumpup": {
+      "length": 0.0,
+      "sample_times": [
+        0.0
+      ],
+      "animated_bones": [
+        "Body",
+        "Elytra",
+        "Head",
+        "LeftArm",
+        "LeftLeg",
+        "RightArm",
+        "RightLeg",
+        "Tail",
+        "Target"
+      ]
+    },
+    "climb": {
+      "length": 0.83333,
+      "sample_times": [
+        0.0,
+        0.2083325,
+        0.416665,
+        0.6249975,
+        0.83333
+      ],
+      "animated_bones": [
+        "Body",
+        "Head",
+        "LeftArm",
+        "LeftCalf",
+        "LeftLeg",
+        "RightArm",
+        "RightCalf",
+        "RightLeg",
+        "Target",
+        "root"
+      ]
+    },
+    "fly": {
+      "length": 0.0,
+      "sample_times": [
+        0.0
+      ],
+      "animated_bones": [
+        "Body",
+        "LeftArm",
+        "LeftCalf",
+        "LeftLeg",
+        "RightArm",
+        "RightCalf",
+        "RightLeg",
+        "Target"
+      ]
+    },
+    "swim": {
+      "length": 0.0,
+      "sample_times": [
+        0.0
+      ],
+      "animated_bones": []
+    },
+    "blockhold": {
+      "length": 0.0,
+      "sample_times": [
+        0.0
+      ],
+      "animated_bones": [
+        "EnderIPivot",
+        "LeftArm",
+        "RightArm"
+      ]
+    },
+    "wag": {
+      "length": 0.25,
+      "sample_times": [
+        0.0,
+        0.0625,
+        0.125,
+        0.1875,
+        0.25
+      ],
+      "animated_bones": [
+        "LeftEar",
+        "Muzzle",
+        "RightEar"
+      ]
+    },
+    "tailWag": {
+      "length": 0.70833,
+      "sample_times": [
+        0.0,
+        0.1770825,
+        0.354165,
+        0.5312475,
+        0.70833
+      ],
+      "animated_bones": [
+        "Target"
+      ]
+    },
+    "elytra": {
+      "length": 0.0,
+      "sample_times": [
+        0.0
+      ],
+      "animated_bones": [
+        "Elytra",
+        "LeftElytraPivot",
+        "RightElytraPivot"
+      ]
+    },
+    "sleep": {
+      "length": 0.0,
+      "sample_times": [
+        0.0
+      ],
+      "animated_bones": [
+        "Body",
+        "Head",
+        "LeftArm",
+        "LeftCalf",
+        "LeftLeg",
+        "RightArm",
+        "RightCalf",
+        "RightLeg",
+        "Tail"
+      ]
+    },
+    "crouch": {
+      "length": 0.0,
+      "sample_times": [
+        0.0
+      ],
+      "animated_bones": [
+        "Body",
+        "Head",
+        "LeftArm",
+        "LeftCalf",
+        "LeftLeg",
+        "RightArm",
+        "RightCalf",
+        "RightLeg",
+        "Tail",
+        "Target"
+      ]
+    },
+    "crouchwalk": {
+      "length": 2.0,
+      "sample_times": [
+        0.0,
+        0.5,
+        1.0,
+        1.5,
+        2.0
+      ],
+      "animated_bones": [
+        "Body",
+        "Head",
+        "LeftArm",
+        "LeftCalf",
+        "LeftLeg",
+        "RightArm",
+        "RightCalf",
+        "RightLeg",
+        "Tail",
+        "Target"
+      ]
+    },
+    "crouchfall": {
+      "length": 0.25,
+      "sample_times": [
+        0.0,
+        0.0625,
+        0.125,
+        0.1875,
+        0.25
+      ],
+      "animated_bones": [
+        "Body",
+        "Head",
+        "LeftArm",
+        "LeftLeg",
+        "RightArm",
+        "RightLeg",
+        "Tail"
+      ]
+    },
+    "crouchjumpup": {
+      "length": 0.0,
+      "sample_times": [
+        0.0
+      ],
+      "animated_bones": [
+        "Body",
+        "Head",
+        "LeftArm",
+        "LeftCalf",
+        "LeftLeg",
+        "RightArm",
+        "RightCalf",
+        "RightLeg",
+        "Tail",
+        "Target"
+      ]
+    },
+    "sit": {
+      "length": 0.0,
+      "sample_times": [
+        0.0
+      ],
+      "animated_bones": [
+        "Body",
+        "Head",
+        "LeftArm",
+        "LeftCalf",
+        "LeftLeg",
+        "RightArm",
+        "RightCalf",
+        "RightLeg",
+        "Tail",
+        "Target"
+      ]
+    },
+    "wSit": {
+      "length": 0.0,
+      "sample_times": [
+        0.0
+      ],
+      "animated_bones": [
+        "Body",
+        "Head",
+        "LeftArm",
+        "LeftCalf",
+        "LeftLeg",
+        "RightArm",
+        "RightCalf",
+        "RightLeg",
+        "Tail",
+        "Target"
+      ]
+    },
+    "wSleep": {
+      "length": 0.0,
+      "sample_times": [
+        0.0
+      ],
+      "animated_bones": [
+        "Body",
+        "Head",
+        "LeftArm",
+        "LeftCalf",
+        "LeftLeg",
+        "RightArm",
+        "RightCalf",
+        "RightLeg",
+        "Tail",
+        "root"
+      ]
+    },
+    "attackL": {
+      "length": 0.29167,
+      "sample_times": [
+        0.0,
+        0.0729175,
+        0.145835,
+        0.2187525,
+        0.29167
+      ],
+      "animated_bones": [
+        "Body",
+        "LeftArm",
+        "RightArm"
+      ]
+    },
+    "attackR": {
+      "length": 0.29167,
+      "sample_times": [
+        0.0,
+        0.0729175,
+        0.145835,
+        0.2187525,
+        0.29167
+      ],
+      "animated_bones": [
+        "Body",
+        "LeftArm",
+        "RightArm"
+      ]
+    },
+    "mineL": {
+      "length": 0.29167,
+      "sample_times": [
+        0.0,
+        0.0729175,
+        0.145835,
+        0.2187525,
+        0.29167
+      ],
+      "animated_bones": [
+        "Body",
+        "LeftArm",
+        "RightArm"
+      ]
+    },
+    "mineR": {
+      "length": 0.29167,
+      "sample_times": [
+        0.0,
+        0.0729175,
+        0.145835,
+        0.2187525,
+        0.29167
+      ],
+      "animated_bones": [
+        "Body",
+        "LeftArm",
+        "RightArm"
+      ]
+    },
+    "eatL": {
+      "length": 0.16667,
+      "sample_times": [
+        0.0,
+        0.0416675,
+        0.083335,
+        0.12500250000000002,
+        0.16667
+      ],
+      "animated_bones": [
+        "Head",
+        "Muzzle"
+      ]
+    },
+    "eatR": {
+      "length": 0.16667,
+      "sample_times": [
+        0.0,
+        0.0416675,
+        0.083335,
+        0.12500250000000002,
+        0.16667
+      ],
+      "animated_bones": [
+        "Head",
+        "Muzzle"
+      ]
+    },
+    "drinkL": {
+      "length": 0.0,
+      "sample_times": [
+        0.0
+      ],
+      "animated_bones": [
+        "MouthDPivot"
+      ]
+    },
+    "drinkR": {
+      "length": 0.0,
+      "sample_times": [
+        0.0
+      ],
+      "animated_bones": [
+        "MouthDPivot"
+      ]
+    },
+    "blockL": {
+      "length": 0.0,
+      "sample_times": [
+        0.0
+      ],
+      "animated_bones": [
+        "LeftArm",
+        "LeftItemPivot"
+      ]
+    },
+    "blockR": {
+      "length": 0.0,
+      "sample_times": [
+        0.0
+      ],
+      "animated_bones": [
+        "RightArm",
+        "RightItemPivot"
+      ]
+    },
+    "bowL": {
+      "length": 0.0,
+      "sample_times": [
+        0.0
+      ],
+      "animated_bones": [
+        "LeftArm",
+        "RightArm"
+      ]
+    },
+    "bowR": {
+      "length": 0.0,
+      "sample_times": [
+        0.0
+      ],
+      "animated_bones": [
+        "LeftArm",
+        "RightArm"
+      ]
+    },
+    "loadL": {
+      "length": 0.75,
+      "sample_times": [
+        0.0,
+        0.1875,
+        0.375,
+        0.5625,
+        0.75
+      ],
+      "animated_bones": [
+        "LeftArm",
+        "RightArm"
+      ]
+    },
+    "loadR": {
+      "length": 0.75,
+      "sample_times": [
+        0.0,
+        0.1875,
+        0.375,
+        0.5625,
+        0.75
+      ],
+      "animated_bones": [
+        "LeftArm",
+        "RightArm"
+      ]
+    },
+    "crossL": {
+      "length": 0.0,
+      "sample_times": [
+        0.0
+      ],
+      "animated_bones": [
+        "LeftArm",
+        "RightArm"
+      ]
+    },
+    "crossR": {
+      "length": 0.0,
+      "sample_times": [
+        0.0
+      ],
+      "animated_bones": [
+        "LeftArm",
+        "RightArm"
+      ]
+    },
+    "spearL": {
+      "length": 0.0,
+      "sample_times": [
+        0.0
+      ],
+      "animated_bones": [
+        "LeftArm"
+      ]
+    },
+    "spearR": {
+      "length": 0.0,
+      "sample_times": [
+        0.0
+      ],
+      "animated_bones": [
+        "RightArm"
+      ]
+    }
+  },
+  "warnings": []
+}
