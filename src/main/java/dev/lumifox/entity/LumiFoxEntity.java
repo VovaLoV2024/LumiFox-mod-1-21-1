@@ -134,7 +134,7 @@ public final class LumiFoxEntity extends PathfinderMob implements GeoEntity {
         if (this.isSleeping()) {
             return state.setAndContinue(SLEEP);
         }
-        if (this.isOnClimbable()) {
+        if (this.onClimbable()) {
             return state.setAndContinue(CLIMB);
         }
         if (this.isFallFlying()) {
