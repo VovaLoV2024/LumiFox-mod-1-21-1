@@ -1,35 +1,55 @@
-name: Vixen 3D Visual Inspection
+name: Vixen Visual Inspection
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [feature/inspection-renderer]
     paths:
       - 'src/main/resources/assets/lumifox/geo/**'
       - 'src/main/resources/assets/lumifox/animations/**'
       - 'src/main/resources/assets/lumifox/textures/entity/vixen_rebecca.png'
-      - 'tools/render_vixen_inspection.py'
-      - 'tools/render_vixen_textured_inspection.py'
+      - 'tools/render_vixen_inspection_raster.py'
       - '.github/workflows/vixen-visual-inspection.yml'
 permissions:
-  contents: read
-  actions: read
+  contents: write
 jobs:
-  render:
+  render-and-publish:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: feature/inspection-renderer
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Install renderer
-        run: pip install matplotlib numpy pillow
-      - name: Render animation timing diagnostics
-        run: python tools/render_vixen_inspection.py
-      - name: Render textured multi-view model and animation poses
-        run: python tools/render_vixen_textured_inspection.py --samples 5
-      - name: Upload visual inspection
-        uses: actions/upload-artifact@v4
-        with:
-          name: vixen-visual-inspection
-          path: build/vixen-visual-inspection/
-          retention-days: 14
+      - name: Install renderer dependencies
+        run: python -m pip install --upgrade numpy pillow
+      - name: Render pixel-textured contact sheets
+        run: python tools/render_vixen_inspection_raster.py --samples 5
+      - name: Publish PNGs to inspection-renders branch
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          PUBLISH_DIR="$RUNNER_TEMP/vixen-render-publish"
+          mkdir -p "$PUBLISH_DIR"
+          cd "$PUBLISH_DIR"
+          git init
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          if git ls-remote --exit-code --heads origin inspection-renders >/dev/null 2>&1; then
+            git fetch --depth=1 origin inspection-renders
+            git checkout -B inspection-renders FETCH_HEAD
+          else
+            git checkout --orphan inspection-renders
+          fi
+          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          mkdir -p vixen
+          cp -R "$GITHUB_WORKSPACE/build/vixen-visual-inspection/." vixen/
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No render changes to publish."
+            exit 0
+          fi
+          git commit -m "Update Vixen inspection renders"
+          git push origin inspection-renders
