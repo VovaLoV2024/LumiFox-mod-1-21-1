@@ -90,7 +90,10 @@ def main():
     report={"animations":{},"bone_count":len(bones),"cube_count":sum(len(b.get("cubes",[])) for b in bones.values())}
     # Sample every clip at 0, 25, 50, 75, 100 percent; zero-length clips use t=0.
     for full,a in anims.items():
-        name=full.split(".")[-1]; length=float(a.get("animation_length",0) or 0)
+        name=full.split(".")[-1]
+        key_times=[float(ts) for channels in a.get("bones",{}).values() for track in channels.values() for ts in track.keys()]
+        # Some original clips omit animation_length; infer it from their final keyframe.
+        length=float(a.get("animation_length",max(key_times,default=0)) or max(key_times,default=0))
         times=[length*x for x in (0,.25,.5,.75,1)] if length>0 else [0]
         safe=name.replace("/","_")
         files=[]
