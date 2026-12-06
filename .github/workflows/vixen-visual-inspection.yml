@@ -2,7 +2,7 @@ name: Vixen Visual Inspection
 on:
   workflow_dispatch:
   push:
-    branches: [feature/inspection-renderer]
+    branches: [main, feature/inspection-renderer]
     paths:
       - 'src/main/resources/assets/lumifox/geo/**'
       - 'src/main/resources/assets/lumifox/animations/**'
@@ -17,7 +17,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: feature/inspection-renderer
+          ref: ${{ github.ref }}
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
