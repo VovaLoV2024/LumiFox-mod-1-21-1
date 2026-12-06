@@ -3,6 +3,8 @@ package dev.lumifox.client.model;
 import dev.lumifox.LumiFox;
 import dev.lumifox.entity.LumiFoxEntity;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.phys.Vec3;
+import software.bernie.geckolib.animation.AnimationState;
 import software.bernie.geckolib.model.GeoModel;
 
 public final class LumiFoxModel extends GeoModel<LumiFoxEntity> {
@@ -26,5 +28,33 @@ public final class LumiFoxModel extends GeoModel<LumiFoxEntity> {
     @Override
     public ResourceLocation getAnimationResource(LumiFoxEntity animatable) {
         return ANIMATION;
+    }
+
+    @Override
+    public void setCustomAnimations(LumiFoxEntity animatable, long instanceId,
+                                    AnimationState<LumiFoxEntity> animationState) {
+        super.setCustomAnimations(animatable, instanceId, animationState);
+
+        var actualTail = getBone("Actual").orElse(null);
+        var targetTail = getBone("Target").orElse(null);
+        if (actualTail == null || targetTail == null) {
+            return;
+        }
+
+        var initial = targetTail.getInitialSnapshot();
+        Vec3 targetRotation = new Vec3(
+                Math.toDegrees(targetTail.getRotX()),
+                Math.toDegrees(targetTail.getRotY()),
+                Math.toDegrees(targetTail.getRotZ()));
+        Vec3 targetAnimation = new Vec3(
+                Math.toDegrees(targetTail.getRotX() - initial.getRotX()),
+                Math.toDegrees(targetTail.getRotY() - initial.getRotY()),
+                Math.toDegrees(targetTail.getRotZ() - initial.getRotZ()));
+
+        Vec3 tailRotation = animatable.updateTailPhysics(
+                targetRotation, targetAnimation, animationState.getPartialTick());
+        actualTail.setRotX((float) tailRotation.x);
+        actualTail.setRotY((float) tailRotation.y);
+        actualTail.setRotZ((float) tailRotation.z);
     }
 }
