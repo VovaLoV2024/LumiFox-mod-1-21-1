@@ -43,9 +43,9 @@ public final class LumiFoxModel extends GeoModel<LumiFoxEntity> {
 
         var initial = targetTail.getInitialSnapshot();
         Vec3 targetRotation = new Vec3(
-                Math.toDegrees(targetTail.getRotX()),
-                Math.toDegrees(targetTail.getRotY()),
-                Math.toDegrees(targetTail.getRotZ()));
+                Math.toDegrees(initial.getRotX()),
+                Math.toDegrees(initial.getRotY()),
+                Math.toDegrees(initial.getRotZ()));
         Vec3 targetAnimation = new Vec3(
                 Math.toDegrees(targetTail.getRotX() - initial.getRotX()),
                 Math.toDegrees(targetTail.getRotY() - initial.getRotY()),
