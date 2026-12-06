@@ -170,7 +170,7 @@ public final class LumiFoxEntity extends PathfinderMob implements GeoEntity {
             wagWalkSpeed = 0.0F;
         }
 
-        float bodyYaw = this.getYBodyRot();
+        float bodyYaw = this.yBodyRot;
         Vec3 bodyRotation = new Vec3(bodyPitch, bodyYaw, 0.0D);
         Vec3 localVelocity = rotateY(this.getDeltaMovement(), bodyYaw);
         Vec3 rawVelocity = rotateX(localVelocity, bodyPitch);
