@@ -51,6 +51,12 @@ function isVisibleGroup(groupId) {
     return true;
 }
 
+// Experimental sign conversion for static geometry rotations only.
+// Animation keyframes are deliberately left unchanged for this test.
+function toBedrockRotation(rotation) {
+    return [-rotation[0], -rotation[1], rotation[2]].map(value => value === 0 ? 0 : value);
+}
+
 const bonesById = new Map();
 
 for (const groupId of groupOrder) {
@@ -65,7 +71,7 @@ for (const groupId of groupOrder) {
     if (parentId && groups.has(parentId))
         bone.parent = groups.get(parentId).name;
     if (group.rotation?.some(value => Math.abs(value) > 1e-8))
-        bone.rotation = group.rotation;
+        bone.rotation = toBedrockRotation(group.rotation);
 
     bonesById.set(groupId, bone);
 }
@@ -87,7 +93,7 @@ function convertCube(element) {
 
     if (element.rotation?.some(value => Math.abs(value) > 1e-8)) {
         cube.pivot = element.origin;
-        cube.rotation = element.rotation;
+        cube.rotation = toBedrockRotation(element.rotation);
     }
 
     return cube;
