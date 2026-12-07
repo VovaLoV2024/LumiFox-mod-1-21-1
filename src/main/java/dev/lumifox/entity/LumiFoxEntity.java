@@ -33,11 +33,11 @@ public final class LumiFoxEntity extends PathfinderMob implements GeoEntity {
     private static final RawAnimation IDLE = RawAnimation.begin().thenLoop("animation.vixen.idle");
     private static final RawAnimation WALK = RawAnimation.begin().thenLoop("animation.vixen.walk");
     private static final RawAnimation WALK_BACK = RawAnimation.begin().thenLoop("animation.vixen.walkback");
-    private static final RawAnimation WALK_JUMP_UP = RawAnimation.begin().thenPlay("animation.vixen.walkjumpup");
-    private static final RawAnimation WALK_JUMP_DOWN = RawAnimation.begin().thenPlay("animation.vixen.walkjumpdown");
+    private static final RawAnimation WALK_JUMP_UP = RawAnimation.begin().thenPlayAndHold("animation.vixen.walkjumpup");
+    private static final RawAnimation WALK_JUMP_DOWN = RawAnimation.begin().thenPlayAndHold("animation.vixen.walkjumpdown");
     private static final RawAnimation SPRINT = RawAnimation.begin().thenLoop("animation.vixen.sprint");
-    private static final RawAnimation SPRINT_JUMP_UP = RawAnimation.begin().thenPlay("animation.vixen.sprintjumpup");
-    private static final RawAnimation SPRINT_JUMP_DOWN = RawAnimation.begin().thenPlay("animation.vixen.sprintjumpdown");
+    private static final RawAnimation SPRINT_JUMP_UP = RawAnimation.begin().thenPlayAndHold("animation.vixen.sprintjumpup");
+    private static final RawAnimation SPRINT_JUMP_DOWN = RawAnimation.begin().thenPlayAndHold("animation.vixen.sprintjumpdown");
     private static final RawAnimation CLIMB = RawAnimation.begin().thenLoop("animation.vixen.climb");
     private static final RawAnimation FLY = RawAnimation.begin().thenLoop("animation.vixen.fly");
     private static final RawAnimation ELYTRA = RawAnimation.begin().thenLoop("animation.vixen.elytra");
@@ -45,11 +45,11 @@ public final class LumiFoxEntity extends PathfinderMob implements GeoEntity {
     private static final RawAnimation SWIM = RawAnimation.begin().thenLoop("animation.vixen.swim");
     private static final RawAnimation CROUCH = RawAnimation.begin().thenLoop("animation.vixen.crouch");
     private static final RawAnimation CROUCH_WALK = RawAnimation.begin().thenLoop("animation.vixen.crouchwalk");
-    private static final RawAnimation CROUCH_FALL = RawAnimation.begin().thenPlay("animation.vixen.crouchfall");
-    private static final RawAnimation CROUCH_JUMP_UP = RawAnimation.begin().thenPlay("animation.vixen.crouchjumpup");
-    private static final RawAnimation JUMP_UP = RawAnimation.begin().thenPlay("animation.vixen.jumpup");
-    private static final RawAnimation JUMP_DOWN = RawAnimation.begin().thenPlay("animation.vixen.jumpdown");
-    private static final RawAnimation SLEEP = RawAnimation.begin().thenPlay("animation.vixen.sleep");
+    private static final RawAnimation CROUCH_FALL = RawAnimation.begin().thenPlayAndHold("animation.vixen.crouchfall");
+    private static final RawAnimation CROUCH_JUMP_UP = RawAnimation.begin().thenPlayAndHold("animation.vixen.crouchjumpup");
+    private static final RawAnimation JUMP_UP = RawAnimation.begin().thenPlayAndHold("animation.vixen.jumpup");
+    private static final RawAnimation JUMP_DOWN = RawAnimation.begin().thenPlayAndHold("animation.vixen.jumpdown");
+    private static final RawAnimation SLEEP = RawAnimation.begin().thenPlayAndHold("animation.vixen.sleep");
 
     private static final RawAnimation WAG = RawAnimation.begin().thenPlay("animation.vixen.wag");
     private static final RawAnimation TAIL_WAG = RawAnimation.begin().thenLoop("animation.vixen.tailWag");
@@ -128,6 +128,16 @@ public final class LumiFoxEntity extends PathfinderMob implements GeoEntity {
                 .triggerableAnim("spear_l", SPEAR_L)
                 .triggerableAnim("spear_r", SPEAR_R)
                 .triggerableAnim("fly", FLY));
+        controllers.add(new AnimationController<>(this, "vixen_debug", 0, state -> PlayState.STOP)
+                .triggerableAnim("debug_jumpup", JUMP_UP)
+                .triggerableAnim("debug_walkjumpup", WALK_JUMP_UP)
+                .triggerableAnim("debug_sprintjumpup", SPRINT_JUMP_UP)
+                .triggerableAnim("debug_crouchjumpup", CROUCH_JUMP_UP)
+                .triggerableAnim("debug_jumpdown", JUMP_DOWN)
+                .triggerableAnim("debug_walkjumpdown", WALK_JUMP_DOWN)
+                .triggerableAnim("debug_sprintjumpdown", SPRINT_JUMP_DOWN)
+                .triggerableAnim("debug_crouchfall", CROUCH_FALL)
+                .triggerableAnim("debug_sleep", SLEEP));
     }
 
     private PlayState locomotionAnimation(AnimationState<LumiFoxEntity> state) {
