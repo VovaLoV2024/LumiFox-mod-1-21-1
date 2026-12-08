@@ -86,6 +86,8 @@ public final class LumiFoxEntity extends PathfinderMob implements GeoEntity {
     private float newWagTime;
     private float oldWagStrength;
     private float newWagStrength;
+    private float walkAnimationSpeed = 0.5F;
+    private float walkBackAnimationSpeed = 0.5F;
 
     public LumiFoxEntity(EntityType<? extends PathfinderMob> entityType, Level level) {
         super(entityType, level);
@@ -94,7 +96,19 @@ public final class LumiFoxEntity extends PathfinderMob implements GeoEntity {
     @Override
     protected void registerGoals() {
         this.goalSelector.addGoal(0, new FloatGoal(this));
-        this.goalSelector.addGoal(1, new PanicGoal(this, 1.4D));
+        this.goalSelector.addGoal(1, new PanicGoal(this, 1.1D) {
+            @Override
+            public void start() {
+                super.start();
+                LumiFoxEntity.this.setSprinting(true);
+            }
+
+            @Override
+            public void stop() {
+                super.stop();
+                LumiFoxEntity.this.setSprinting(false);
+            }
+        });
         this.goalSelector.addGoal(2, new WaterAvoidingRandomStrollGoal(this, 0.8D));
         this.goalSelector.addGoal(3, new LookAtPlayerGoal(this, Player.class, 8.0F));
         this.goalSelector.addGoal(4, new RandomLookAroundGoal(this));
@@ -141,6 +155,7 @@ public final class LumiFoxEntity extends PathfinderMob implements GeoEntity {
     }
 
     private PlayState locomotionAnimation(AnimationState<LumiFoxEntity> state) {
+        state.setControllerSpeed(1.0F);
         if (this.isSleeping()) {
             return state.setAndContinue(SLEEP);
         }
@@ -155,12 +170,18 @@ public final class LumiFoxEntity extends PathfinderMob implements GeoEntity {
         }
         double verticalSpeed = this.getDeltaMovement().y;
         if (verticalSpeed > 0.18D) {
-            if (this.isSprinting()) return state.setAndContinue(SPRINT_JUMP_UP);
+            if (this.isSprinting()) {
+                state.setControllerSpeed(0.8F);
+                return state.setAndContinue(SPRINT_JUMP_UP);
+            }
             if (this.isCrouching()) return state.setAndContinue(CROUCH_JUMP_UP);
             return state.setAndContinue(state.isMoving() ? WALK_JUMP_UP : JUMP_UP);
         }
         if (verticalSpeed < -0.18D) {
-            if (this.isSprinting()) return state.setAndContinue(SPRINT_JUMP_DOWN);
+            if (this.isSprinting()) {
+                state.setControllerSpeed(0.8F);
+                return state.setAndContinue(SPRINT_JUMP_DOWN);
+            }
             if (this.isCrouching()) return state.setAndContinue(CROUCH_FALL);
             return state.setAndContinue(state.isMoving() ? WALK_JUMP_DOWN : JUMP_DOWN);
         }
@@ -171,12 +192,30 @@ public final class LumiFoxEntity extends PathfinderMob implements GeoEntity {
             return state.setAndContinue(state.isMoving() ? CROUCH_WALK : CROUCH);
         }
         if (this.isSprinting()) {
+            state.setControllerSpeed(0.8F);
             return state.setAndContinue(SPRINT);
         }
         if (state.isMoving()) {
-            return state.setAndContinue(rotateY(this.getDeltaMovement(), this.yBodyRot).z < -0.02D ? WALK_BACK : WALK);
+            if (rotateY(this.getDeltaMovement(), this.yBodyRot).z < -0.02D) {
+                state.setControllerSpeed(this.walkBackAnimationSpeed);
+                return state.setAndContinue(WALK_BACK);
+            }
+            state.setControllerSpeed(this.walkAnimationSpeed);
+            return state.setAndContinue(WALK);
         }
         return state.setAndContinue(IDLE);
+    }
+
+    @Override
+    public void tick() {
+        super.tick();
+
+        float horizontalSpeed = (float) this.getDeltaMovement().horizontalDistance();
+        float targetWalkSpeed = Mth.clamp(horizontalSpeed * 4.0F, 0.5F, 2.0F);
+        float targetWalkBackSpeed = Mth.clamp(horizontalSpeed * 6.0F, 0.5F, 2.0F);
+
+        this.walkAnimationSpeed = Mth.lerp(0.5F, this.walkAnimationSpeed, targetWalkSpeed);
+        this.walkBackAnimationSpeed = Mth.lerp(0.5F, this.walkBackAnimationSpeed, targetWalkBackSpeed);
     }
 
     @Override
